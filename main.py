@@ -121,7 +121,7 @@ def update_metadata():
     file_path = request.form.get("path")
     if not file_path:
         return jsonify({"error": "No file path"}), 400
-
+    file_path = f"Music/{file_path}"
     audio = File(file_path, easy=False)
     if audio is None:
         return jsonify({"error": "Unsupported file"}), 400
