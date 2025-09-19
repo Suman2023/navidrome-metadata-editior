@@ -71,6 +71,7 @@ def get_all_media():
 #     else:
 #         abort(404)
 
+
 def get_embedded_artwork(file_path):
     audio = File(file_path)
     if not audio:
@@ -113,6 +114,7 @@ def cover(file_path):
         return send_file(io.BytesIO(image_data), mimetype=mime or "image/jpeg")
     else:
         abort(404)
+
 
 @app.route("/update", methods=["POST"])
 def update_metadata():
@@ -221,4 +223,4 @@ def index():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, host="0.0.0.0", port=4534)
